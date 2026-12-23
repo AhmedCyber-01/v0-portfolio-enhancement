@@ -46,7 +46,6 @@ export const certifications = [
   ["TryHackMe Advent of Cyber", "2025"],
   ["LetsDefend SOC Analyst path", ""],
   ["Google Cybersecurity Certificate", "2024"],
-  ["Oracle Cloud Infrastructure AI", "2023"],
 ]
 
 export const jobs = [
