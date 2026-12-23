@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { landed } from "@/lib/flight"
+import { pastHome } from "@/lib/past-home"
 import { SHIELD } from "@/lib/shield"
 
 /* A small shield that takes you back up. Its outline fills in as you go down the page. */
@@ -14,7 +14,7 @@ export function ToTop() {
       const page = document.documentElement
       const read = window.scrollY / Math.max(1, page.scrollHeight - window.innerHeight)
       button.current?.style.setProperty("--page", String(Math.min(1, read)))
-      setShown(landed())
+      setShown(pastHome())
     }
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })

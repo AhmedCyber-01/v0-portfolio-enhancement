@@ -3,7 +3,6 @@ import { Github, Linkedin } from "lucide-react"
 import { ContactForm } from "@/components/contact-form"
 import { Dock } from "@/components/dock"
 import { Motion } from "@/components/motion"
-import { ShieldTunnel } from "@/components/shield-tunnel"
 import { Lit, Title } from "@/components/text"
 import { ToTop } from "@/components/to-top"
 import { shieldPolygon } from "@/lib/shield"
@@ -17,62 +16,76 @@ export default function Portfolio() {
     <>
       <Motion />
       <main style={shapes}>
-        <div id="stage" className="stage">
-          <div className="pin">
-            <section id="beacon" className="beacon">
-              <img src="/images/labs/beacon.jpg" alt="The Beacon-Tower home page" />
-              <div className="beacon-text">
-                <h2>Beacon-Tower</h2>
-                <p>Reads CISA and SANS threat reports and scores each clue out of 100.</p>
-                <p className="beacon-links">
-                  <a href="https://beacon-tower-lac.vercel.app">Open the site</a>
-                  <a href={`${GITHUB}/Beacon-Tower`}>See the code</a>
-                </p>
-              </div>
-            </section>
-            <section className="hero">
-              <ShieldTunnel />
-              <div className="hero-text">
-                <h1 aria-label={`Hey there, I'm ${name.join(" ")}`}>
-                  <small aria-hidden>Hey there, I&apos;m</small>
-                  {name.map((part) => (
-                    <span key={part} aria-hidden>
-                      {[...part].map((letter, i) => (
-                        <b key={i}>{letter}</b>
-                      ))}
-                    </span>
+        <section id="home" className="hero">
+          <picture>
+            <source media="(max-width: 820px)" srcSet="/images/tunnel-phone.webp" />
+            <img
+              src="/images/tunnel-2560.webp"
+              srcSet="/images/tunnel-1440.webp 1440w, /images/tunnel-2560.webp 2560w, /images/tunnel-3840.webp 3840w"
+              sizes="max(100vw, 178vh)"
+              alt=""
+              fetchPriority="high"
+            />
+          </picture>
+          <div className="hero-text">
+            <h1 aria-label={`Hey there, I'm ${name.join(" ")}`}>
+              <small aria-hidden>Hey there, I&apos;m</small>
+              {name.map((part) => (
+                <span key={part} aria-hidden>
+                  {[...part].map((letter, i) => (
+                    <b key={i}>{letter}</b>
                   ))}
-                </h1>
-                <p>SOC analyst in Hyderabad. I investigate alerts and attack my own servers for practice.</p>
-                <div className="social">
-                  <a href={GITHUB} target="_blank" rel="noreferrer">
-                    <Github aria-hidden />
-                    GitHub
-                  </a>
-                  <a href={LINKEDIN} target="_blank" rel="noreferrer">
-                    <Linkedin aria-hidden />
-                    LinkedIn
-                  </a>
-                </div>
-              </div>
-            </section>
-          </div>
-        </div>
-
-        <section id="projects" className="wrap">
-          <h2 className="sr-only">Projects</h2>
-          <div className="labs">
-            {projects.map((lab) => (
-              <a key={lab.name} href={lab.link} className="lab" data-reveal>
-                <span className="shot">
-                  <img src={`/images/labs/${lab.image}.jpg`} alt={lab.alt} />
                 </span>
-                <h3>{lab.name}</h3>
-                <p>{lab.text}</p>
+              ))}
+            </h1>
+            <p>SOC analyst in Hyderabad. I investigate alerts and attack my own servers for practice.</p>
+            <div className="social">
+              <a href={GITHUB} target="_blank" rel="noreferrer">
+                <Github aria-hidden />
+                GitHub
               </a>
-            ))}
+              <a href={LINKEDIN} target="_blank" rel="noreferrer">
+                <Linkedin aria-hidden />
+                LinkedIn
+              </a>
+            </div>
           </div>
         </section>
+
+        <div id="projects">
+          <section className="beacon">
+            <img
+              src="/images/beacon-2560.webp"
+              srcSet="/images/beacon-1440.webp 1440w, /images/beacon-2560.webp 2560w, /images/beacon-3840.webp 3840w"
+              sizes="max(100vw, 160vh)"
+              alt="The lighthouse from the Beacon-Tower website, with its beam over the sea at night"
+              loading="lazy"
+            />
+            <div className="beacon-text" data-reveal>
+              <h2>Beacon-Tower</h2>
+              <p>Reads CISA and SANS threat reports and scores each clue out of 100.</p>
+              <p className="beacon-links">
+                <a href="https://beacon-tower-lac.vercel.app">Open the site</a>
+                <a href={`${GITHUB}/Beacon-Tower`}>See the code</a>
+              </p>
+            </div>
+          </section>
+
+          <section className="wrap more-labs">
+            <h2 className="sr-only">More projects</h2>
+            <div className="labs">
+              {projects.map((lab) => (
+                <a key={lab.name} href={lab.link} className="lab" data-reveal>
+                  <span className="shot">
+                    <img src={`/images/labs/${lab.image}.jpg`} alt={lab.alt} />
+                  </span>
+                  <h3>{lab.name}</h3>
+                  <p>{lab.text}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+        </div>
 
         <section id="about" className="wrap about">
           <Title>About</Title>

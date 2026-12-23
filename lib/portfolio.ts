@@ -2,7 +2,7 @@ export const GITHUB = "https://github.com/AhmedCyber-01"
 export const LINKEDIN = "https://linkedin.com/in/mohammad-ahmed-586425295"
 export const EMAIL = "mdahmed.0104@gmail.com"
 
-// In the same order as my GitHub pins. Beacon-Tower comes first, at the end of the tunnel.
+// In the same order as my GitHub pins. Beacon-Tower comes first, with its own full screen.
 export const projects = [
   {
     name: "Cloud Security Lab on AWS",

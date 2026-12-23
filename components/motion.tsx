@@ -6,7 +6,7 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n))
 const smooth = (t: number) => t * t * (3 - 2 * t)
 const SIGNS = "01#$%&/<>=+*{}[]"
 
-/* Everything below the tunnel that moves. Without it the page is simply still. */
+/* Everything on the page that moves. Without it the page is simply still. */
 export function Motion() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return

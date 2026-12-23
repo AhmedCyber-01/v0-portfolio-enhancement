@@ -1,10 +1,10 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { landed } from "@/lib/flight"
+import { pastHome } from "@/lib/past-home"
 
 const items = [
-  ["stage", "Home"],
+  ["home", "Home"],
   ["projects", "Projects"],
   ["about", "About"],
   ["currently", "Currently"],
@@ -39,12 +39,11 @@ export function Dock() {
       tops.forEach((top, i) => {
         if (top <= line) now = i
       })
-      if (now === 0 && landed()) now = 1 // Beacon-Tower, at the end of the tunnel, is a project too
-      const from = now === 1 ? Math.min(tops[1], line) : tops[now]
+      const from = tops[now]
       const to = tops[now + 1] ?? end - window.innerHeight * 0.5
       nav.current?.style.setProperty("--read", String(Math.min(1, Math.max(0, (line - from) / (to - from)))))
       setActive(now)
-      setShown(landed())
+      setShown(pastHome())
     }
     const onMove = () => {
       onScroll()
