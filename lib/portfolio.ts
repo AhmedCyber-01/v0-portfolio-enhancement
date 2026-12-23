@@ -63,7 +63,7 @@ export const jobs = [
   {
     role: "Web Security Researcher",
     place: "Independent",
-    when: "June 2025 to now",
+    when: "Apr 2026 to present",
     points: [
       "I look for vulnerabilities in HackerOne bug bounty programs and report them through responsible disclosure.",
       "I practise SQL injection, XSS, CSRF, SSRF and authentication flaws in the PortSwigger Web Security Academy labs.",
