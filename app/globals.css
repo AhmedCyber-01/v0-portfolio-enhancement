@@ -59,117 +59,78 @@ p {
   position: fixed;
   z-index: 20;
   left: 50%;
-  width: max-content;
   top: 18px;
-  display: flex;
-  align-items: center;
+  width: 200px;
   height: 26px;
-  padding: 0 14px;
-  border-radius: 99px;
+  overflow: hidden;
+  border-radius: 13px;
   background: #0b0302d9;
   backdrop-filter: blur(14px);
   box-shadow: 0 0 0 1px #ffffff1c;
-  transform: translate(-50%, -90px);
+  opacity: 0;
+  transform: translate(-50%, -24px);
   visibility: hidden;
   transition:
-    height 0.45s cubic-bezier(0.3, 1.3, 0.4, 1),
-    transform 0.4s,
-    visibility 0s 0.4s;
+    opacity 0.35s,
+    transform 0.5s cubic-bezier(0.3, 0, 0.2, 1),
+    visibility 0s 0.5s;
 }
 .dock.shown {
+  opacity: 1;
   visibility: visible;
   transform: translate(-50%, 0);
   transition:
-    height 0.45s cubic-bezier(0.3, 1.3, 0.4, 1),
-    transform 0.8s 0.15s cubic-bezier(0.25, 1.3, 0.45, 1);
-}
-.dock:hover,
-.dock:focus-within {
-  height: 42px;
+    opacity 0.5s,
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .dock a {
-  position: relative;
-  display: flex;
-  align-items: center;
-  height: 100%;
-  padding: 0 4px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
   color: #cfc3bf;
   font-size: 15px;
   font-weight: 600;
   white-space: nowrap;
-  transition: color 0.25s;
+  transition: color 0.3s;
 }
-.dock .name {
-  display: grid;
-  grid-template-columns: 0fr;
+.dock a span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
   opacity: 0;
-  transition:
-    grid-template-columns 0.5s cubic-bezier(0.3, 1, 0.3, 1),
-    opacity 0.3s;
+  transform: translate(-50%, -50%);
 }
-.dock .name span {
-  overflow: hidden;
-  min-width: 13px;
-}
-.dock i {
+.dock a i {
   position: absolute;
   left: 4px;
   right: 4px;
   top: 50%;
   height: 2px;
+  margin-top: -1px;
   background: #ffffff57;
-  transition:
-    top 0.45s cubic-bezier(0.3, 1, 0.3, 1),
-    background 0.3s;
-}
-.dock.moving a[aria-current] .name,
-.dock:hover .name,
-.dock:focus-within .name,
-.dock.all .name {
-  grid-template-columns: 1fr;
-  opacity: 1;
-}
-.dock:hover a,
-.dock:focus-within a,
-.dock.all a {
-  padding: 0 9px;
-}
-.dock:hover i,
-.dock:focus-within i,
-.dock.all i {
-  left: 9px;
-  right: 9px;
-  top: 33px;
-  background: #0000;
 }
 .dock a[aria-current] {
   color: #fff;
 }
-.dock a[aria-current] .name span {
-  min-width: 24px;
-}
-.dock a[aria-current] i {
-  height: 3px;
-  background: linear-gradient(90deg, var(--red) calc(var(--read, 0) * 100%), #ff5a3c66 0);
-}
-.dock.moving {
-  height: 42px;
-}
-.dock.moving a[aria-current] {
-  padding: 0 9px;
-}
-.dock.moving a[aria-current] i,
-.dock:hover a[aria-current] i,
-.dock:focus-within a[aria-current] i,
-.dock.all a[aria-current] i {
-  left: 9px;
-  right: 9px;
-  top: 31px;
-  height: 2px;
-  background: linear-gradient(90deg, var(--red) calc(var(--read, 0) * 100%), #ffffff33 0);
-}
 .dock a:hover {
   color: var(--red);
+}
+.dock .line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2px;
+  background: #ff5a3c55;
+  pointer-events: none;
+}
+.dock .line::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  transform: scaleX(var(--read, 0));
+  transform-origin: 0 50%;
 }
 
 /* back to top */
@@ -916,15 +877,6 @@ p {
   .about,
   .contact {
     grid-template-columns: 1fr;
-  }
-  .dock.all {
-    flex-direction: column;
-    height: auto;
-    padding: 10px 14px;
-    border-radius: 24px;
-  }
-  .dock.all a {
-    height: 42px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
