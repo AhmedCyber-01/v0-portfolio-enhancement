@@ -47,7 +47,9 @@ export async function sendContactEmail(input: ContactMessage): Promise<ContactRe
       const problem = await response.text()
       console.error("Resend rejected the email:", response.status, problem)
       const type = problem.match(/"name":\s*"(\w+)"/)?.[1] ?? "unknown"
-      return { success: false, error: "The email could not be sent", reason: `${response.status} ${type}` }
+      // the field Resend complained about, or that it only sends to my own address. Never the full text.
+      const field = problem.match(/`(\w+)`/)?.[1] ?? (/testing emails/i.test(problem) ? "only_own_address" : "")
+      return { success: false, error: "The email could not be sent", reason: `${response.status} ${type} ${field}`.trim() }
     }
     return { success: true }
   } catch (error) {

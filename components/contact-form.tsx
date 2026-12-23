@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import type React from "react"
-import { sendEmail } from "@/app/actions/send-email"
 import { EMAIL } from "@/lib/portfolio"
 
 export function ContactForm() {
@@ -17,11 +16,13 @@ export function ContactForm() {
     const subject = encodeURIComponent(`Portfolio message from ${data.get("name")}`)
     setDraft(`mailto:${EMAIL}?subject=${subject}&body=${encodeURIComponent(String(data.get("message")))}`)
     try {
-      const result = await sendEmail({
-        name: String(data.get("name")),
-        email: String(data.get("email")),
-        message: String(data.get("message")),
+      const response = await fetch("/api/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(data)),
       })
+      const result = await response.json()
+      if (!result.success) console.warn("Contact form:", result.reason)
       setStatus(result.success ? "sent" : "failed")
       if (result.success) form.reset()
     } catch {
