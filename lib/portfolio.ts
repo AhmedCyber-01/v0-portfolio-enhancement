@@ -2,45 +2,42 @@ export const GITHUB = "https://github.com/AhmedCyber-01"
 export const LINKEDIN = "https://linkedin.com/in/mohammad-ahmed-586425295"
 export const EMAIL = "mdahmed.0104@gmail.com"
 
-export const labs = [
+// In the same order as my GitHub pins. Beacon-Tower comes first, at the end of the tunnel.
+export const projects = [
   {
-    name: "Network Detection Lab",
-    text: "I scanned my own server from Kali and port 9200 answered with no login. I had turned that login off myself during setup. It only listens on localhost now.",
-    image: "net",
-    alt: "nmap scan of my server before the fix",
-    link: `${GITHUB}/Network-Detection-Lab-Zeek-OpenSearch`,
-  },
-  {
-    name: "Cloud and Kubernetes Lab",
-    text: "I rebuilt one container image and its known vulnerabilities went from 94 to 4. CloudTrail also caught me using the root account.",
+    name: "Cloud Security Lab on AWS",
+    text: "I ran a small Kubernetes cluster on AWS and scanned what was on it. Rebuilding one container image took its known vulnerabilities from 94 to 4. CloudTrail also caught me using the root account.",
     image: "cloud",
     alt: "Trivy scan totals before and after the rebuild",
     link: `${GITHUB}/Cloud-Security-Lab-on-AWS`,
   },
   {
-    name: "Windows IAM Lab",
+    name: "Enterprise Windows IAM Lab",
     text: "A Windows domain with nine access groups. Testing them turned up one leftover permission I had missed.",
     image: "iam",
     alt: "An HR user being denied access to the Finance share",
     link: `${GITHUB}/Enterprise-Windows-Security-IAM-Lab`,
   },
-]
-
-export const more = [
   {
-    name: "Splunk Labs",
-    text: "Six sets of sample logs. In the last one, an outside IP failed 20 logins as administrator and got in about half an hour later.",
+    name: "Network Detection Lab",
+    text: "I attacked my own Zeek and OpenSearch setup from Kali, then caught the port scan, SSH brute force and DNS tunneling in the logs.",
+    image: "net",
+    alt: "nmap scan of my server before the fix",
+    link: `${GITHUB}/Network-Detection-Lab-Zeek-OpenSearch`,
+  },
+  {
+    name: "The Splunk Project",
+    text: "Six labs on sample logs. In the last one, an outside IP failed 20 logins as administrator and got in about half an hour later.",
+    image: "splunk",
+    alt: "My SSH dashboard in Splunk",
     link: `${GITHUB}/The-Splunk-Project`,
   },
   {
-    name: "LetsDefend SOC practice",
-    text: "I picked up alerts from a simulated queue, checked the logs behind them, and wrote up what happened.",
-    link: "https://app.letsdefend.io/my-rewards/detail/816c8e0d-08cc-48f8-8c74-03bf2f468080",
-  },
-  {
-    name: "College chatbot",
-    text: "It answers questions from students and visitors on my college website. Built with React and the OpenAI API.",
-    link: "https://nnrg-chatbot-hz2g.vercel.app/",
+    name: "MarketingAICopy",
+    text: "Writes short marketing copy in the tone you pick. The original app had stopped working, so I moved it to a free AI model and redesigned it.",
+    image: "copy",
+    alt: "The home page of the copywriting app",
+    link: `${GITHUB}/MarketingAICopy`,
   },
 ]
 

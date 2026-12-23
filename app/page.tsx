@@ -1,11 +1,12 @@
 import type { CSSProperties } from "react"
+import { Github, Linkedin } from "lucide-react"
 import { ContactForm } from "@/components/contact-form"
 import { Dock } from "@/components/dock"
 import { Motion } from "@/components/motion"
 import { ShieldTunnel } from "@/components/shield-tunnel"
 import { Lit, Title } from "@/components/text"
 import { shieldPolygon } from "@/lib/shield"
-import { EMAIL, GITHUB, LINKEDIN, certifications, jobs, labs, learning, more, skills } from "@/lib/portfolio"
+import { EMAIL, GITHUB, LINKEDIN, certifications, jobs, learning, projects, skills } from "@/lib/portfolio"
 
 const shapes = { "--closed": shieldPolygon(0), "--open": shieldPolygon(15) } as CSSProperties
 const name = ["Mohammed", "Ahmed"]
@@ -22,7 +23,10 @@ export default function Portfolio() {
               <div className="beacon-text">
                 <h2>Beacon-Tower</h2>
                 <p>Reads CISA and SANS threat reports and scores each clue out of 100.</p>
-                <a href="https://beacon-tower-lac.vercel.app">Open the site</a>
+                <p className="beacon-links">
+                  <a href="https://beacon-tower-lac.vercel.app">Open the site</a>
+                  <a href={`${GITHUB}/Beacon-Tower`}>See the code</a>
+                </p>
               </div>
             </section>
             <section className="hero">
@@ -39,6 +43,16 @@ export default function Portfolio() {
                   ))}
                 </h1>
                 <p>SOC analyst in Hyderabad. I investigate alerts and attack my own servers for practice.</p>
+                <div className="social">
+                  <a href={GITHUB} target="_blank" rel="noreferrer">
+                    <Github aria-hidden />
+                    GitHub
+                  </a>
+                  <a href={LINKEDIN} target="_blank" rel="noreferrer">
+                    <Linkedin aria-hidden />
+                    LinkedIn
+                  </a>
+                </div>
               </div>
             </section>
           </div>
@@ -47,21 +61,13 @@ export default function Portfolio() {
         <section id="projects" className="wrap">
           <h2 className="sr-only">Projects</h2>
           <div className="labs">
-            {labs.map((lab) => (
+            {projects.map((lab) => (
               <a key={lab.name} href={lab.link} className="lab" data-reveal>
                 <span className="shot">
                   <img src={`/images/labs/${lab.image}.jpg`} alt={lab.alt} />
                 </span>
                 <h3>{lab.name}</h3>
                 <p>{lab.text}</p>
-              </a>
-            ))}
-          </div>
-          <div className="rows">
-            {more.map((item) => (
-              <a key={item.name} href={item.link} className="row" data-reveal>
-                <h3>{item.name}</h3>
-                <p>{item.text}</p>
               </a>
             ))}
           </div>
@@ -125,8 +131,7 @@ export default function Portfolio() {
           </dl>
         </section>
 
-        <div id="certifications" />
-        <section className="wrap certs-room">
+        <section id="certifications" className="wrap">
           <Title>Certifications</Title>
           <dl className="certs">
             {certifications.map(([name, when]) => (
@@ -138,31 +143,20 @@ export default function Portfolio() {
           </dl>
         </section>
 
-        <div className="last">
-          <span id="contact" className="contact-mark" />
-          <div className="last-pin">
-            <section className="gate">
-              <svg className="rims" aria-hidden>
-                <path />
-                <path />
-                <path />
-                <path />
-              </svg>
-              <div className="face wrap contact">
-                <div>
-                  <h2>Contact</h2>
-                  <p>Hiring for a SOC role, or curious about one of the labs? Send me a message.</p>
-                  <p className="links">
-                    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-                    <a href={GITHUB}>GitHub</a>
-                    <a href={LINKEDIN}>LinkedIn</a>
-                  </p>
-                </div>
-                <ContactForm />
-              </div>
-            </section>
+        <section id="contact" className="wrap contact">
+          <div>
+            <Title>Contact</Title>
+            <p data-reveal>Hiring for a SOC role, or curious about one of the labs? Send me a message.</p>
+            <p className="links" data-reveal>
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <a href={GITHUB}>GitHub</a>
+              <a href={LINKEDIN}>LinkedIn</a>
+            </p>
           </div>
-        </div>
+          <div data-reveal>
+            <ContactForm />
+          </div>
+        </section>
       </main>
       <Dock />
     </>

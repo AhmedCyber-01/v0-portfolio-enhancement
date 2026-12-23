@@ -2,14 +2,6 @@
 export const SHIELD =
   "M0 -9.6C2.500 -7.800 5 -6.600 7 -6.600C7.600 -6.600 8 -6.200 8 -5.600L8 1.400C8 6.400 4.500 8.900 0 10.500C-4.500 8.900 -8 6.400 -8 1.400L-8 -5.600C-8 -6.200 -7.600 -6.600 -7 -6.600C-5 -6.600 -2.500 -7.800 0 -9.600Z"
 
-export const shieldAt = (x: number, y: number, size: number) => {
-  let odd = false
-  return SHIELD.replace(/-?\d+(\.\d+)?/g, (n) => {
-    odd = !odd
-    return (Number(n) * size + (odd ? x : y)).toFixed(1)
-  })
-}
-
 /* The same outline as a CSS polygon for a 16:9 picture, so it can grow with a transition. */
 export const shieldPolygon = (size: number) => {
   const n = SHIELD.match(/-?\d+(\.\d+)?/g)!.map(Number)

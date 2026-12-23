@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect } from "react"
-import { shieldAt } from "@/lib/shield"
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n))
 const smooth = (t: number) => t * t * (3 - 2 * t)
@@ -44,30 +43,6 @@ export function Motion() {
     const lit = all(".lit").map((el) => ({ el, words: [...el.querySelectorAll("span")], on: -1 }))
     const jobs = all(".jobs article")
     const bands = all(".band").map((el, i) => ({ el, dir: i % 2 ? 1 : -1, x: 0 }))
-    const last = root.querySelector<HTMLElement>(".last")
-    const gate = root.querySelector<HTMLElement>(".gate")
-    const face = root.querySelector<HTMLElement>(".face")
-    const rims = [...root.querySelectorAll<SVGPathElement>(".rims path")]
-    const roomy = window.matchMedia("(min-width: 821px) and (min-height: 640px)")
-
-    const openGate = (y: number, vh: number) => {
-      if (!last || !gate || !face) return
-      root.classList.toggle("gated", roomy.matches)
-      if (!roomy.matches) {
-        face.style.clipPath = gate.style.visibility = ""
-        return
-      }
-      const w = gate.clientWidth
-      const h = gate.clientHeight
-      const t = clamp((y - last.offsetTop - vh * 0.4) / (vh * 0.95))
-      const size = Math.pow(t, 2.1) * Math.max(w / 13, h / 8)
-      gate.style.visibility = t <= 0 ? "hidden" : "visible"
-      gate.style.setProperty("--t", String(smooth(clamp((t - 0.4) / 0.6))))
-      face.style.clipPath = t >= 1 ? "none" : `path("${shieldAt(w / 2, h / 2, size)}")`
-      rims.forEach((rim, i) =>
-        rim.setAttribute("d", t >= 1 ? "" : shieldAt(w / 2, h / 2, size * (1.62 - i * 0.155) + (4 - i) * 0.5)),
-      )
-    }
 
     /* 3. the letters of my name get heavier near the mouse */
     const letters = all(".hero h1 b")
@@ -86,7 +61,6 @@ export function Motion() {
       const speed = dt ? (y - before) / dt : 0
       const vh = window.innerHeight
 
-      openGate(y, vh)
       for (const block of lit) {
         const r = block.el.getBoundingClientRect()
         const p = clamp((vh * 0.84 - r.top) / (vh * 0.26 + r.height * 0.8))
@@ -145,7 +119,7 @@ export function Motion() {
       cancelAnimationFrame(raf)
       io.disconnect()
       document.removeEventListener("pointermove", onMove)
-      root.classList.remove("moving", "gated")
+      root.classList.remove("moving")
     }
   }, [])
   return null
