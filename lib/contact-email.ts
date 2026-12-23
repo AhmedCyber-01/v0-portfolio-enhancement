@@ -14,16 +14,23 @@ export async function sendContactEmail(input: ContactMessage): Promise<ContactRe
   const message = String(input?.message ?? "").trim()
 
   if (!name || !email || !message) return { success: false, error: "All fields are required" }
-  if (!process.env.RESEND_API_KEY) {
+  // a key pasted with quotes or spaces around it still works
+  const key = (process.env.RESEND_API_KEY ?? "").replace(/["'\s]/g, "")
+  if (!key) {
     console.error("RESEND_API_KEY is not set, so the contact form cannot send email")
     return { success: false, error: "Email is not set up", reason: "missing_key" }
+  }
+
+  if (!key.startsWith("re_")) {
+    console.error("RESEND_API_KEY does not look like a Resend key")
+    return { success: false, error: "Email is not set up", reason: "wrong_key_format" }
   }
 
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${process.env.RESEND_API_KEY.trim()}`,
+        Authorization: `Bearer ${key}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
