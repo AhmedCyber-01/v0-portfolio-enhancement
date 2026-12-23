@@ -7,8 +7,8 @@ import "./globals.css"
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" })
 
 export const metadata: Metadata = {
-  title: "Mohammed Ahmed | SOC Analyst",
-  description: "Mohammed Ahmed is a SOC analyst in Hyderabad. Home labs, projects and certifications.",
+  title: "Ahmed Portfolio",
+  description: "Ahmed Mohammed is a SOC analyst in Hyderabad. Home labs, projects and certifications.",
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

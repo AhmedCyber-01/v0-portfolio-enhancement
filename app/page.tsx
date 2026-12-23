@@ -3,13 +3,14 @@ import { Github, Linkedin } from "lucide-react"
 import { ContactForm } from "@/components/contact-form"
 import { Dock } from "@/components/dock"
 import { Motion } from "@/components/motion"
+import { ShieldTunnel } from "@/components/shield-tunnel"
 import { Lit, Title } from "@/components/text"
 import { ToTop } from "@/components/to-top"
 import { shieldPolygon } from "@/lib/shield"
 import { EMAIL, GITHUB, LINKEDIN, certifications, jobs, learning, projects, skills } from "@/lib/portfolio"
 
 const shapes = { "--closed": shieldPolygon(0), "--open": shieldPolygon(15) } as CSSProperties
-const name = ["Mohammed", "Ahmed"]
+const name = ["Ahmed", "Mohammed"]
 
 export default function Portfolio() {
   return (
@@ -27,6 +28,7 @@ export default function Portfolio() {
               fetchPriority="high"
             />
           </picture>
+          <ShieldTunnel />
           <div className="hero-text">
             <h1 aria-label={`Hey there, I'm ${name.join(" ")}`}>
               <small aria-hidden>Hey there, I&apos;m</small>
