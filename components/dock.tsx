@@ -15,7 +15,7 @@ const items = [
 ]
 
 /*
- * The menu at the bottom. While the page is still it is only a row of short
+ * The menu at the top. While the page is still it is only a row of short
  * dashes. Scrolling opens it to show the name of the current section. Pointing
  * at it, or tapping it, brings out all the names.
  */

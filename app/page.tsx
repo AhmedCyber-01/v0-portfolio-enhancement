@@ -5,6 +5,7 @@ import { Dock } from "@/components/dock"
 import { Motion } from "@/components/motion"
 import { ShieldTunnel } from "@/components/shield-tunnel"
 import { Lit, Title } from "@/components/text"
+import { ToTop } from "@/components/to-top"
 import { shieldPolygon } from "@/lib/shield"
 import { EMAIL, GITHUB, LINKEDIN, certifications, jobs, learning, projects, skills } from "@/lib/portfolio"
 
@@ -159,6 +160,7 @@ export default function Portfolio() {
         </section>
       </main>
       <Dock />
+      <ToTop />
     </>
   )
 }

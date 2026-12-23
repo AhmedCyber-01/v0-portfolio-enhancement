@@ -3,15 +3,19 @@
 import { useState } from "react"
 import type React from "react"
 import { sendEmail } from "@/app/actions/send-email"
+import { EMAIL } from "@/lib/portfolio"
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle")
+  const [draft, setDraft] = useState("")
 
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const form = event.currentTarget
     const data = new FormData(form)
     setStatus("sending")
+    const subject = encodeURIComponent(`Portfolio message from ${data.get("name")}`)
+    setDraft(`mailto:${EMAIL}?subject=${subject}&body=${encodeURIComponent(String(data.get("message")))}`)
     try {
       const result = await sendEmail({
         name: String(data.get("name")),
@@ -44,7 +48,11 @@ export function ContactForm() {
       </button>
       <p role="status">
         {status === "sent" && "Thanks, I got it. I'll reply by email."}
-        {status === "failed" && "That didn't send. Please email me using the address on this page."}
+        {status === "failed" && (
+          <>
+            That didn&apos;t send. <a href={draft}>Send it from your email app</a>, your message is already filled in.
+          </>
+        )}
       </p>
     </form>
   )
