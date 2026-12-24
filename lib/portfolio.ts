@@ -52,7 +52,7 @@ export const jobs = [
   {
     role: "SOC Analyst Intern",
     place: "Full Stack Academy, Hyderabad",
-    when: "Sep 2025 to Mar 2026",
+    when: "Oct 2025 to Mar 2026",
     points: [
       "I investigated alerts for phishing, malware, brute force, privilege escalation and suspicious logins in Microsoft Sentinel and Defender XDR.",
       "I read Windows, Linux, firewall and IDS/IPS logs to work out what had happened.",
