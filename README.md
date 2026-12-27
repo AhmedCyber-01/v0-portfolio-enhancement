@@ -1,30 +1,29 @@
-# Portfolio enhancement
+# My portfolio site
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
+The code for my personal site. It shows my projects, my work experience, my certifications and a contact form.
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/brroooooo1001-gmailcoms-projects/v0-portfolio-enhancement-v9)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/iax4YrG1RnX)
+I started it in v0, then redesigned it around a shield tunnel you scroll through.
 
-## Overview
+## What it's built with
 
-This repository will stay in sync with your deployed chats on [v0.app](https://v0.app).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.app](https://v0.app).
+- Next.js, React and Tailwind CSS
+- Three.js for the shield tunnel
+- Resend for the contact form. The form posts to my own API route, so the email key stays on the server
 
-## Deployment
+## Where things are
 
-Your project is live at:
+| File | What's in it |
+|---|---|
+| `lib/portfolio.ts` | All the text: projects, jobs, certifications and skills |
+| `app/page.tsx` | The page itself |
+| `components/shield-tunnel.tsx` | The tunnel |
+| `app/api/send-email/route.ts` | Sends the contact form |
 
-**[https://vercel.com/brroooooo1001-gmailcoms-projects/v0-portfolio-enhancement-v9](https://vercel.com/brroooooo1001-gmailcoms-projects/v0-portfolio-enhancement-v9)**
+## How I run it
 
-## Build your app
+```bash
+pnpm install
+pnpm dev
+```
 
-Continue building your app on:
-
-**[https://v0.app/chat/iax4YrG1RnX](https://v0.app/chat/iax4YrG1RnX)**
-
-## How It Works
-
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+The contact form needs `RESEND_API_KEY`. I can also set `CONTACT_EMAIL` to choose where messages go.
