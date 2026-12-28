@@ -533,7 +533,8 @@ p {
 .lab {
   grid-column: span 2;
 }
-.lab:nth-child(-n + 2) {
+.lab:nth-child(-n + 2),
+.lab:nth-child(n + 6) {
   grid-column: span 3;
 }
 .lab:nth-child(-n + 2) h3 {

@@ -2,7 +2,7 @@ export const GITHUB = "https://github.com/AhmedCyber-01"
 export const LINKEDIN = "https://linkedin.com/in/mohammad-ahmed-586425295"
 export const EMAIL = "mdahmed.0104@gmail.com"
 
-// In the same order as my GitHub pins. Beacon-Tower comes first, with its own full screen.
+// Beacon-Tower comes first, with its own full screen.
 export const projects = [
   {
     name: "Cloud Security Lab on AWS",
@@ -38,6 +38,34 @@ export const projects = [
     image: "copy",
     alt: "The home page of the copywriting app",
     link: `${GITHUB}/MarketingAICopy`,
+  },
+  {
+    name: "Identity Hygiene Monitor",
+    text: "A Python tool that checks AD, Entra ID, Okta and Duo exports for risky accounts and sign-ins. On a made-up company, tuning cut the false alerts from 20 to 1. It still misses one slow password spray.",
+    image: "identity",
+    alt: "Alert counts before and after tuning",
+    link: `${GITHUB}/Identity-Hygiene-Monitor`,
+  },
+  {
+    name: "Certificate and Key Inventory",
+    text: "A Python tool that lists certificates, SSH keys, cloud keys and weak encryption, and says what to fix first. On my practice company, replacing the bad certificates and SSH keys took it from 26 findings to 13.",
+    image: "certs",
+    alt: "The tool's output before and after replacing the certificates and keys",
+    link: `${GITHUB}/Certificate-Key-Inventory`,
+  },
+  {
+    name: "Packet Analysis Lab",
+    text: "I broke an HTTPS connection in five ways and found each cause in Wireshark. A refused connection gets an instant reset, while a firewall drop gets no answer at all.",
+    image: "packets",
+    alt: "Wireshark showing a certificate expired alert",
+    link: `${GITHUB}/Packet-Analysis-Lab`,
+  },
+  {
+    name: "WAF and Reverse Proxy Lab",
+    text: "I put a web application firewall in front of two small app servers. It blocked my SQL injection, but also a harmless help article, so I wrote a small exception for that one field on that one page.",
+    image: "waf",
+    alt: "The exception I wrote for the help article",
+    link: `${GITHUB}/WAF-Reverse-Proxy-Lab`,
   },
 ]
 
