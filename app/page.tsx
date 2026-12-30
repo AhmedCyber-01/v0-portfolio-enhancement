@@ -1,9 +1,9 @@
 import type { CSSProperties } from "react"
 import { Github, Linkedin } from "lucide-react"
+import { AlertLab } from "@/components/alert-lab"
 import { ContactForm } from "@/components/contact-form"
 import { Dock } from "@/components/dock"
 import { Motion } from "@/components/motion"
-import { ShieldTunnel } from "@/components/shield-tunnel"
 import { Lit, Title } from "@/components/text"
 import { ToTop } from "@/components/to-top"
 import { shieldPolygon } from "@/lib/shield"
@@ -11,51 +11,44 @@ import { EMAIL, GITHUB, LINKEDIN, certifications, jobs, learning, projects, skil
 
 const shapes = { "--closed": shieldPolygon(0), "--open": shieldPolygon(15) } as CSSProperties
 const name = ["Ahmed", "Mohammed"]
+// which side each project slides in from. They sit in rows of 2, 3, 2 and 2.
+const sides = ["left", "right", "left", "up", "right", "left", "right", "left", "right"]
 
 export default function Portfolio() {
   return (
     <>
       <Motion />
       <main style={shapes}>
-        <section id="home" className="hero">
-          <picture>
-            <source media="(max-width: 820px)" srcSet="/images/tunnel-phone.webp" />
-            <img
-              src="/images/tunnel-2560.webp"
-              srcSet="/images/tunnel-1440.webp 1440w, /images/tunnel-2560.webp 2560w, /images/tunnel-3840.webp 3840w"
-              sizes="max(100vw, 178vh)"
-              alt=""
-              fetchPriority="high"
-            />
-          </picture>
-          <ShieldTunnel />
-          <div className="hero-text">
-            <h1 aria-label={`Hey there, I'm ${name.join(" ")}`}>
-              <small aria-hidden>Hey there, I&apos;m</small>
-              {name.map((part) => (
-                <span key={part} aria-hidden>
-                  {[...part].map((letter, i) => (
-                    <b key={i}>{letter}</b>
-                  ))}
-                </span>
-              ))}
-            </h1>
-            <p>SOC analyst in Hyderabad. I investigate alerts and attack my own servers for practice.</p>
-            <div className="social">
-              <a href={GITHUB} target="_blank" rel="noreferrer">
-                <Github aria-hidden />
-                GitHub
-              </a>
-              <a href={LINKEDIN} target="_blank" rel="noreferrer">
-                <Linkedin aria-hidden />
-                LinkedIn
-              </a>
+        {/* the first screen stays behind while Beacon-Tower slides over it */}
+        <div>
+          <section id="home" className="hero">
+            <AlertLab />
+            <div className="hero-text">
+              <h1 aria-label={`Hey there, I'm ${name.join(" ")}`}>
+                <small aria-hidden>Hey there, I&apos;m</small>
+                {name.map((part) => (
+                  <span key={part} aria-hidden>
+                    {[...part].map((letter, i) => (
+                      <b key={i}>{letter}</b>
+                    ))}
+                  </span>
+                ))}
+              </h1>
+              <p>SOC analyst in Hyderabad. I investigate alerts and attack my own servers for practice.</p>
+              <div className="social">
+                <a href={GITHUB} target="_blank" rel="noreferrer">
+                  <Github aria-hidden />
+                  GitHub
+                </a>
+                <a href={LINKEDIN} target="_blank" rel="noreferrer">
+                  <Linkedin aria-hidden />
+                  LinkedIn
+                </a>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <div id="projects">
-          <section className="beacon">
+          <section id="projects" className="beacon">
             <img
               src="/images/beacon-2560.webp"
               srcSet="/images/beacon-1440.webp 1440w, /images/beacon-2560.webp 2560w, /images/beacon-3840.webp 3840w"
@@ -63,38 +56,38 @@ export default function Portfolio() {
               alt="The lighthouse from the Beacon-Tower website, with its beam over the sea at night"
               loading="lazy"
             />
-            <div className="beacon-text" data-reveal>
-              <h2>Beacon-Tower</h2>
-              <p>Reads CISA and SANS threat reports and scores each clue out of 100.</p>
-              <p className="beacon-links">
+            <div className="beacon-text">
+              <h2 data-slide="left">Beacon-Tower</h2>
+              <p data-slide="right">Reads CISA and SANS threat reports and scores each clue out of 100.</p>
+              <p className="beacon-links" data-slide="up">
                 <a href="https://beacon-tower-lac.vercel.app">Open the site</a>
                 <a href={`${GITHUB}/Beacon-Tower`}>See the code</a>
               </p>
             </div>
           </section>
-
-          <section className="wrap more-labs">
-            <h2 className="sr-only">More projects</h2>
-            <div className="labs">
-              {projects.map((lab) => (
-                <a key={lab.name} href={lab.link} className="lab" data-reveal>
-                  <span className="shot">
-                    <img src={`/images/labs/${lab.image}.jpg`} alt={lab.alt} />
-                  </span>
-                  <h3>{lab.name}</h3>
-                  <p>{lab.text}</p>
-                </a>
-              ))}
-            </div>
-          </section>
         </div>
+
+        <section className="wrap more-labs">
+          <h2 className="sr-only">More projects</h2>
+          <div className="labs">
+            {projects.map((lab, i) => (
+              <a key={lab.name} href={lab.link} className="lab" data-reveal data-slide={sides[i % sides.length]}>
+                <span className="shot">
+                  <img src={`/images/labs/${lab.image}.jpg`} alt={lab.alt} />
+                </span>
+                <h3>{lab.name}</h3>
+                <p>{lab.text}</p>
+              </a>
+            ))}
+          </div>
+        </section>
 
         <section id="about" className="wrap about">
           <Title>About</Title>
           <Lit>
-            I finished my B.Tech in Computer Science and Engineering in 2025. Most of what I know about attacks comes from
-            my home labs. I set up a server, attack it from Kali, and then try to find myself in the logs. I also write
-            small automations for the steps I get tired of repeating.
+            I finished my B.Tech in Computer Science and Engineering in 2025. Most of what I know about attacks comes
+            from my home labs. I set up a server, attack it from Kali, and then try to find myself in the logs. I also
+            write small automations for the steps I get tired of repeating.
           </Lit>
         </section>
 
@@ -162,14 +155,14 @@ export default function Portfolio() {
         <section id="contact" className="wrap contact">
           <div>
             <Title>Contact</Title>
-            <p data-reveal>Hiring for a SOC role, or curious about one of the labs? Send me a message.</p>
-            <p className="links" data-reveal>
+            <p data-slide="left">Hiring for a SOC role, or curious about one of the labs? Send me a message.</p>
+            <p className="links" data-slide="left">
               <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
               <a href={GITHUB}>GitHub</a>
               <a href={LINKEDIN}>LinkedIn</a>
             </p>
           </div>
-          <div data-reveal>
+          <div data-slide="right">
             <ContactForm />
           </div>
         </section>

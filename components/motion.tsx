@@ -3,6 +3,7 @@
 import { useEffect } from "react"
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n))
+const easeOut = (t: number) => 1 - (1 - t) ** 3
 const smooth = (t: number) => t * t * (3 - 2 * t)
 const SIGNS = "01#$%&/<>=+*{}[]"
 
@@ -45,12 +46,78 @@ export function Motion() {
     const bands = all(".band").map((el, i) => ({ el, dir: i % 2 ? 1 : -1, x: 0 }))
 
     const hero = root.querySelector<HTMLElement>(".hero")
-    const beacon = root.querySelector<HTMLElement>(".beacon")
+
+    // things that slide in from a side. Where they rest is measured without the slide itself.
+    const slides = all("[data-slide]").map((el) => ({ el, from: el.dataset.slide, top: 0, off: -1 }))
+    const measure = () => {
+      const lowest = document.documentElement.scrollHeight - window.innerHeight * 0.53 // so the last ones arrive too
+      for (const slide of slides) {
+        let top = 0
+        for (let el: HTMLElement | null = slide.el; el; el = el.offsetParent as HTMLElement | null) top += el.offsetTop
+        // on Beacon-Tower everything is in place once the section fills the screen
+        const beacon = slide.el.closest<HTMLElement>(".beacon")
+        slide.top = Math.min(top, lowest, beacon ? beacon.offsetTop + window.innerHeight * 0.54 : top)
+      }
+    }
+    const watcher = new ResizeObserver(measure)
+    watcher.observe(root)
 
     /* 3. the letters of my name get heavier near the mouse */
     const letters = all(".hero h1 b")
     const mouse = { x: -999, y: -999 }
     const heavy = letters.map(() => 0)
+
+    /* 4. my name types itself, rests, deletes itself and starts again */
+    const h1 = root.querySelector<HTMLElement>(".hero h1")
+    const [TYPE, REST, DELETE, GAP] = [0.1, 7, 0.045, 0.5] // seconds: per letter, whole, per letter, empty
+    const typing = letters.length * TYPE
+    const deleting = letters.length * DELETE
+    let clock = -GAP
+    let typed = -1
+    const typeName = (dt: number) => {
+      clock += dt
+      const t = clock < 0 ? 0 : clock % (typing + REST + deleting + GAP)
+      const rest = t - typing
+      let count = Math.min(letters.length, Math.floor(t / TYPE) + (clock < 0 ? 0 : 1))
+      if (rest > REST) count = Math.max(0, letters.length - Math.floor((rest - REST) / DELETE) - 1)
+      h1?.classList.toggle("blink", rest > 0 && rest < REST && rest % 1.06 > 0.6)
+      if (count === typed) return
+      typed = count
+      letters.forEach((el, i) => {
+        el.classList.toggle("untyped", i >= count)
+        el.classList.toggle("caret", i === Math.max(0, count - 1))
+      })
+    }
+    typeName(0)
+    h1?.classList.add("typing")
+
+    /* 5. the mouse wheel glides instead of jumping. Touch keeps its own scrolling. */
+    const wheel = { on: false, to: 0, mid: 0, at: 0 }
+    const onWheel = (e: WheelEvent) => {
+      const sideways = e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)
+      const box = (e.target as Element).closest?.("textarea")
+      if (e.ctrlKey || sideways || e.defaultPrevented || (box && box.scrollHeight > box.clientHeight)) return
+      e.preventDefault()
+      if (!wheel.on) Object.assign(wheel, { on: true, to: window.scrollY, mid: window.scrollY, at: window.scrollY })
+      const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? window.innerHeight : 1
+      const end = document.documentElement.scrollHeight - window.innerHeight
+      wheel.to = Math.min(end, Math.max(0, wheel.to + e.deltaY * unit))
+    }
+    const letGo = () => (wheel.on = false)
+    const glide = (dt: number) => {
+      if (!wheel.on) return
+      const k = 1 - Math.exp(-dt * 9)
+      wheel.mid += (wheel.to - wheel.mid) * k
+      wheel.at += (wheel.mid - wheel.at) * k
+      if (Math.abs(wheel.to - wheel.at) < 0.4) {
+        wheel.at = wheel.to
+        wheel.on = false
+      }
+      window.scrollTo({ top: wheel.at, behavior: "instant" as ScrollBehavior })
+    }
+    window.addEventListener("wheel", onWheel, { passive: false })
+    const taps = ["touchstart", "keydown", "mousedown"]
+    taps.forEach((name) => window.addEventListener(name, letGo, { passive: true }))
 
     let y = window.scrollY
     let then = performance.now()
@@ -59,16 +126,23 @@ export function Motion() {
       raf = requestAnimationFrame(frame)
       const dt = Math.min((now - then) / 1000, 0.05)
       then = now
+      glide(dt)
       const before = y
       y += (window.scrollY - y) * (1 - Math.exp(-dt * 10))
       const speed = dt ? (y - before) / dt : 0
       const vh = window.innerHeight
 
-      // the landing page fades back while the lighthouse comes up through it
-      if (y < vh * 1.3) {
-        const gone = clamp(y / vh)
-        hero?.style.setProperty("--gone", smooth(clamp(gone / 0.85)).toFixed(4))
-        beacon?.style.setProperty("--near", smooth(clamp((gone - 0.08) / 0.7)).toFixed(4))
+      // the first screen drifts up and goes dark while Beacon-Tower slides over it
+      if (y < vh * 1.3) hero?.style.setProperty("--gone", clamp(y / vh).toFixed(4))
+
+      for (const slide of slides) {
+        const off = 1 - easeOut(clamp((y + vh * 0.98 - slide.top) / (vh * 0.5)))
+        if (off === slide.off) continue
+        slide.off = off
+        const far = off * (window.innerWidth < 700 ? 46 : 38)
+        const move = { left: `${-far}vw 0`, right: `${far}vw 0`, up: `0 ${off * 90}px` }[slide.from ?? "up"]
+        slide.el.style.translate = off < 0.001 ? "none" : (move ?? "none")
+        slide.el.style.opacity = String(clamp((1 - off) * 1.6))
       }
 
       for (const block of lit) {
@@ -100,6 +174,7 @@ export function Motion() {
         }
       }
       if (window.scrollY < vh) {
+        typeName(dt)
         letters.forEach((el, i) => {
           const r = el.getBoundingClientRect()
           const d = Math.hypot(r.left + r.width / 2 - mouse.x, r.top + r.height / 2 - mouse.y)
@@ -110,7 +185,7 @@ export function Motion() {
     }
     raf = requestAnimationFrame(frame)
 
-    /* 4. project pictures tilt towards the mouse */
+    /* 6. project pictures tilt towards the mouse */
     const onMove = (e: PointerEvent) => {
       mouse.x = e.clientX
       mouse.y = e.clientY
@@ -128,6 +203,9 @@ export function Motion() {
     return () => {
       cancelAnimationFrame(raf)
       io.disconnect()
+      watcher.disconnect()
+      window.removeEventListener("wheel", onWheel)
+      taps.forEach((name) => window.removeEventListener(name, letGo))
       document.removeEventListener("pointermove", onMove)
       root.classList.remove("moving")
     }
