@@ -219,67 +219,16 @@ p {
 .hero img {
   object-position: 78% 50%;
 }
-
-/* the laptop and the server. The stage is always 16:9 and at least as big as the screen. */
-.stage {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  width: max(100vw, 177.78svh);
-  aspect-ratio: 16 / 9;
-  transform: translateY(-50%);
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: pan-y;
-}
-.stage:focus-visible {
-  outline: 2px solid var(--red);
-  outline-offset: -6px;
-}
-.stage canvas {
+.tunnel {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s;
 }
-.stage .mirror {
-  filter: blur(max(0.44vw, 0.78svh));
-  mask-image: linear-gradient(#000 60%, #0000 92%);
-}
-.stage .glow {
-  filter: contrast(1.7) brightness(1.1) blur(max(0.56vw, 1svh));
-  mix-blend-mode: screen;
-  opacity: 0.42;
-  pointer-events: none;
-}
-.to-laptop {
-  position: absolute;
-  z-index: 1;
-  right: var(--side);
-  bottom: 5svh;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid #ffffff3d;
-  border-radius: 50%;
-  background: #000b;
-  cursor: pointer;
-  transition: border-color 0.3s;
-}
-.to-laptop[hidden] {
-  display: none;
-}
-.to-laptop:hover {
-  border-color: var(--red);
-}
-.to-laptop svg {
-  width: 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.tunnel.on {
+  opacity: 1;
 }
 .hero-text {
   position: absolute;
@@ -311,32 +260,6 @@ p {
 .hero-text h1 b {
   font-weight: calc(600 + var(--near, 0) * 300);
   color: color-mix(in srgb, #ff8166 calc(var(--near, 0) * 100%), var(--text));
-  /* wait for the typing to start. If it never does, my name still shows. */
-  animation: show 1.6s backwards;
-}
-.hero-text .typing b {
-  position: relative;
-  animation: none;
-}
-.hero-text .untyped {
-  visibility: hidden;
-}
-.hero-text .caret::after {
-  content: "";
-  visibility: visible;
-  position: absolute;
-  left: calc(100% + 0.06em);
-  bottom: 0.09em;
-  width: 0.07em;
-  height: 0.8em;
-  background: var(--red);
-}
-.hero-text .caret.untyped::after {
-  left: 0;
-}
-.hero-text .blink .caret::after,
-.hero-text .blink.typing .caret::after {
-  opacity: 0;
 }
 .hero-text p {
   margin-top: 28px;
@@ -386,28 +309,41 @@ p {
   font-weight: 600;
 }
 
-/* From the landing page into the projects: Beacon-Tower slides over the first screen. */
+/* From the landing page into the projects: the two screens overlap and blend while I scroll. */
 .moving .hero {
-  position: sticky;
-  top: 0;
-  translate: 0 calc(var(--gone, 0) * -22svh);
+  opacity: calc(1 - var(--gone, 0));
+  translate: 0 calc(var(--gone, 0) * 24vh);
+  mask-image: linear-gradient(#000 calc(100% - var(--gone, 0) * 70%), #0000);
 }
-.moving .hero::after {
-  content: "";
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  background: #000;
-  opacity: calc(var(--gone, 0) * 0.85);
-  pointer-events: none;
+.moving .hero-text {
+  opacity: calc(1 - var(--gone, 0) * 1.6);
+  translate: 0 calc(var(--gone, 0) * -14vh);
 }
 .moving .beacon {
-  z-index: 3;
-  background: #000;
-  border-top: 1px solid #3a1510;
+  height: 130vh;
+  height: 130svh;
+  margin-top: -30vh;
+  margin-top: -30svh;
+  pointer-events: none;
 }
-.moving [data-slide] {
-  will-change: translate;
+.moving .beacon a {
+  pointer-events: auto;
+}
+.moving .beacon img {
+  top: auto;
+  bottom: 0;
+  opacity: var(--near, 1);
+  scale: calc(1.14 - var(--near, 1) * 0.14);
+  transform-origin: 70% 60%;
+  object-position: 72% 30%;
+  mask-image: linear-gradient(#0000, #000 38%, #000 84%, #0000);
+}
+.moving .beacon-text {
+  top: 67%;
+}
+.moving #projects {
+  scroll-margin-top: calc(-90px - 30vh);
+  scroll-margin-top: calc(-90px - 30svh);
 }
 
 /* GitHub and LinkedIn: the button fills with red from below and the logo swaps in */
@@ -452,9 +388,7 @@ p {
 .social svg {
   width: 20px;
   height: 20px;
-  transition:
-    rotate 0.5s cubic-bezier(0.3, 1.8, 0.5, 1),
-    scale 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
+  transition: rotate 0.5s cubic-bezier(0.3, 1.8, 0.5, 1), scale 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
 }
 .social a:hover,
 .social a:focus-visible {
@@ -796,9 +730,6 @@ p {
     clip-path 1.5s var(--wait, 0ms) cubic-bezier(0.6, 0, 0.3, 1),
     transform 0.35s ease-out;
 }
-.lab.wait {
-  transform: none;
-}
 .lab.wait .shot {
   clip-path: var(--closed);
 }
@@ -880,12 +811,6 @@ p {
     opacity: 0;
   }
 }
-@keyframes show {
-  from,
-  99% {
-    visibility: hidden;
-  }
-}
 @keyframes rise {
   from {
     opacity: 0;
@@ -908,6 +833,13 @@ p {
     right: var(--side);
     transform: none;
   }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 0;
+    background: linear-gradient(#0000, #000c 60%);
+    pointer-events: none;
+  }
   .hero-text {
     z-index: 1;
   }
@@ -922,33 +854,30 @@ p {
   .beacon::after {
     display: none;
   }
+  .moving .beacon {
+    height: 122vh;
+    height: 122svh;
+    margin-top: -22vh;
+    margin-top: -22svh;
+  }
+  .moving #projects {
+    scroll-margin-top: calc(-90px - 22vh);
+    scroll-margin-top: calc(-90px - 22svh);
+  }
+  .moving .beacon-text {
+    top: auto;
+  }
+  .moving .beacon img {
+    object-position: 73% 50%;
+    height: 85%;
+    bottom: auto;
+    top: 0;
+    mask-image: linear-gradient(#0000, #000 32%, #000 74%, #0000);
+  }
   .labs,
   .about,
   .contact {
     grid-template-columns: 1fr;
-  }
-}
-/* tall screens: the laptop on top and my name below it */
-@media (max-aspect-ratio: 1/1) {
-  .stage {
-    top: max(0px, (100svh - 664px) * 0.45);
-    right: -4vw;
-    width: 190vw;
-    transform: none;
-    mask-image: linear-gradient(#000 74%, #0000);
-  }
-  .hero-text {
-    top: auto;
-    bottom: 7vh;
-    transform: none;
-  }
-  .to-laptop {
-    bottom: calc(7vh + 3px);
-  }
-}
-@media (max-width: 340px) {
-  .to-laptop {
-    bottom: calc(7vh + 62px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
