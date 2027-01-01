@@ -45,7 +45,6 @@ export function Motion() {
     const bands = all(".band").map((el, i) => ({ el, dir: i % 2 ? 1 : -1, x: 0 }))
 
     const hero = root.querySelector<HTMLElement>(".hero")
-    const beacon = root.querySelector<HTMLElement>(".beacon")
 
     /* 3. the letters of my name get heavier near the mouse */
     const letters = all(".hero h1 b")
@@ -64,11 +63,10 @@ export function Motion() {
       const speed = dt ? (y - before) / dt : 0
       const vh = window.innerHeight
 
-      // the landing page fades back while the lighthouse comes up through it
+      // the landing page fades back as my experience comes up
       if (y < vh * 1.3) {
         const gone = clamp(y / vh)
         hero?.style.setProperty("--gone", smooth(clamp(gone / 0.85)).toFixed(4))
-        beacon?.style.setProperty("--near", smooth(clamp((gone - 0.08) / 0.7)).toFixed(4))
       }
 
       for (const block of lit) {

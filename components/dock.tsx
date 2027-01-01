@@ -6,10 +6,10 @@ import { pastHome } from "@/lib/past-home"
 
 const items = [
   ["home", "Home"],
+  ["experience", "Experience"],
   ["projects", "Projects"],
   ["about", "About"],
   ["currently", "Currently"],
-  ["experience", "Experience"],
   ["skills", "Skills"],
   ["certifications", "Certifications"],
   ["contact", "Contact"],
